@@ -1,0 +1,61 @@
+#  iPhone Sales Analytics Project
+
+## 📌 Project Overview
+This project implements a complete **data engineering pipeline** using the Medallion Architecture (Bronze → Silver → Gold) with PySpark and Hive.
+
+The pipeline processes raw iPhone sales data and transforms it into structured, analytics-ready datasets for business insights.
+
+---
+
+## Architecture
+
+###  Bronze Layer
+- Raw data ingestion from CSV files
+- Stored as Hive tables
+- No transformations applied
+
+### Silver Layer
+- Data cleaning and type casting
+- Standardization of schema
+- Partitioning by `sale_date`
+
+###  Gold Layer
+- Star schema design
+  - Fact Table: `fact_sales`
+  - Dimension Tables:
+    - `dim_customer`
+    - `dim_product`
+    - `dim_store`
+    - `dim_date`
+- Business-ready aggregated data
+
+---
+
+##  Technologies Used
+- PySpark
+- Hive
+- HDFS
+- Parquet
+
+---
+
+##  Project Structure
+iphone-sales-analytics/
+│
+├── data/ # Raw CSV input files
+├── scripts/ # ETL pipeline scripts (Bronze, Silver, Gold)
+├── sql/ # Business queries
+├── docs/ # Project documentation
+├── screenshots/ # Proof of execution
+├── README.md
+└── requirements.txt
+
+## Pipeline Execution
+
+### Step 1:Run the pipeline using:
+
+```bash
+spark-submit scripts/run_pipeline.py
+
+### Step 2: Query Data in Hive
+USE iphone_analytics;

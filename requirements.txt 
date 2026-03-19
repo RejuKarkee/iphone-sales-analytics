@@ -1,0 +1,2 @@
+# PySpark dependency for ETL pipeline
+pyspark==3.3.2
